@@ -133,6 +133,47 @@
     else if (desktop.addListener) desktop.addListener(onBreakpoint);
   }
 
+  /* ---------- Homepage: current section in the menu ----------
+     Products is highlighted while its section is in the middle of the screen, Home everywhere else.
+     Without JavaScript the highlight stays on Home, as written in the HTML. */
+  const products = doc.getElementById('portfolio');
+  const homeLink = nav && nav.querySelector('a[href="/"]');
+  const productsLink = nav && nav.querySelector('a[href="/#portfolio"]');
+
+  if (products && homeLink && productsLink && 'IntersectionObserver' in window) {
+    let inView = false; // is the Products section in the middle of the screen?
+    let marked = false; // is Products the highlighted item?
+    let jumpTimer = 0; // non-zero while the page is travelling to a link or a history entry
+
+    const mark = (on) => {
+      if (on === marked) return;
+      marked = on;
+      (on ? homeLink : productsLink).removeAttribute('aria-current');
+      if (on) productsLink.setAttribute('aria-current', 'true');
+      else homeLink.setAttribute('aria-current', 'page');
+    };
+    // During a jump the sections passed on the way are ignored: the highlight follows the arrival point.
+    const holdFor = (ms) => {
+      window.clearTimeout(jumpTimer);
+      jumpTimer = window.setTimeout(() => { jumpTimer = 0; mark(inView); }, ms);
+    };
+
+    new IntersectionObserver((entries) => {
+      inView = entries[entries.length - 1].isIntersecting;
+      if (!jumpTimer) mark(inView);
+    }, { rootMargin: '-45% 0px -45% 0px' }).observe(products);
+
+    doc.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href*="#"]');
+      if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if (link.href.split('#')[0] !== window.location.href.split('#')[0]) return;
+      if (products.contains(doc.getElementById(link.hash.slice(1)))) mark(true);
+      holdFor(1000);
+    });
+    window.addEventListener('popstate', () => holdFor(1000)); // Back and Forward
+    window.addEventListener('scroll', () => { if (jumpTimer) holdFor(200); }, { passive: true });
+  }
+
   /* ---------- Cookie consent ----------
      Analytics (Google Analytics 4) is loaded only after explicit consent.
      The choice is stored in localStorage under the same key and format used
