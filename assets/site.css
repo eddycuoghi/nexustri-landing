@@ -211,7 +211,6 @@ button { font: inherit; color: inherit; }
   background: currentColor;
 }
 .badge-live { color: var(--live); border-color: rgba(122, 214, 155, 0.34); background: rgba(122, 214, 155, 0.08); }
-.badge-beta { color: var(--gold); border-color: var(--gold-line); background: var(--gold-soft); }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -640,7 +639,7 @@ button { font: inherit; color: inherit; }
   border-radius: 14px;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 30px 60px -20px rgba(0, 0, 0, 0.8);
 }
-.product-shot--nameproof img { border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8); }
+.product-shot--nameproof img { border-radius: 18px; }
 .product-shot figcaption { margin-top: 12px; font-size: 0.8125rem; color: var(--text-3); }
 
 /* Official product app icons (white tiles, as published by each product). */
@@ -843,6 +842,7 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(70% 90% at 50% 100%, rgba(201, 163, 58, 0.14), transparent 70%), rgba(255, 255, 255, 0.02);
   overflow: hidden;
 }
+.eco-shot-frame picture { display: contents; } /* the image itself stays the flex item */
 .eco-shot {
   width: auto;
   height: auto;
