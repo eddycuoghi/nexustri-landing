@@ -1543,6 +1543,7 @@ button { font: inherit; color: inherit; }
 .tri path{fill:none;stroke:#d8b65a;stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:.2}
 .tri path.lume{stroke:#ffe6a3;stroke-width:1.5;stroke-linecap:round;opacity:.5;stroke-dasharray:9 91;stroke-dashoffset:100}
 @media (max-width:900px){.tri{left:50%}}
+@media (max-width:900px){.tri path.lume{display:none}} /* repainting it every frame is costly on phones */
 @media (prefers-reduced-motion:no-preference){
 .tri path.lume{animation:nx-lume 14s linear infinite}
 .tri path.lume.b{animation-duration:19s;animation-delay:-8s}
