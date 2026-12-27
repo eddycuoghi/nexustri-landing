@@ -99,6 +99,7 @@
 </head>
 
 <body>
+  <div class="fx" aria-hidden="true"><i></i><i></i><i></i></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -130,6 +131,14 @@
 
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
+      <svg class="tri" viewBox="0 0 1000 800" aria-hidden="true" focusable="false">
+        <path d="M500 60L982 726L18 726Z"/>
+        <path d="M500 150L870 662L130 662Z"/>
+        <path d="M500 225L769 597L231 597Z"/>
+        <path d="M500 290L685 546L315 546Z"/>
+        <path class="lume" pathLength="100" d="M500 60L982 726L18 726Z"/>
+        <path class="lume b" pathLength="100" d="M500 225L769 597L231 597Z"/>
+      </svg>
       <div class="container hero-grid">
         <div>
           <p class="eyebrow eyebrow-brand"><span class="notranslate" translate="no">Nexus<span>Tri</span></span></p>
@@ -273,15 +282,11 @@
           <article class="product-feature product-feature--nameproof" id="nameproof" aria-labelledby="nameproof-title" data-reveal>
             <div class="product-body">
               <div class="product-head">
-                <img translate="no" class="product-logo" src="/assets/img/products/nameproof-mark-192.webp" width="56" height="56" alt="NameProof logo" loading="lazy">
-                <div>
-                  <div class="product-title-row">
-                    <h3 id="nameproof-title"><span translate="no" class="notranslate">NameProof</span></h3>
-                    <span class="badge badge-live notranslate" translate="no">Live</span>
-                  </div>
-                  <p class="product-category">Business name validation</p>
-                </div>
+                <span class="wordmark-plate"><img translate="no" src="/assets/img/products/nameproof-wordmark.webp" width="180" height="36" alt="NameProof logo" loading="lazy"></span>
+                <span class="badge badge-live notranslate" translate="no">Live</span>
               </div>
+              <h3 id="nameproof-title" class="visually-hidden"><span translate="no" class="notranslate">NameProof</span></h3>
+              <p class="product-category">Business name validation</p>
               <p class="product-tagline">Validate your business name before you build your brand.</p>
               <p class="product-desc">
                 Start with a free preliminary assessment of the name you have chosen. The Full Brand Decision then gives a clear outcome
@@ -344,7 +349,10 @@
             </div>
 
             <figure class="product-visual product-shot">
-              <img translate="no" src="/assets/img/products/marginguides-analyze-960.webp" srcset="/assets/img/products/marginguides-analyze-640.webp 640w, /assets/img/products/marginguides-analyze-960.webp 960w" sizes="(max-width: 900px) calc(100vw - 48px), 520px" width="960" height="686" loading="lazy" alt="MarginGuides Analyze result for an example deal: profitable, but below target. Target margin 45%, real margin 38%, 7 percentage points below target; real profit US$38.00 on a US$100.00 selling price with US$62.00 total cost; break-even price US$61.22 and target selling price US$113.21.">
+              <picture>
+                <source media="(max-width: 600px)" srcset="/assets/img/products/marginguides-analyze-mobile-570.webp 570w, /assets/img/products/marginguides-analyze-mobile-672.webp 672w" sizes="calc(100vw - 90px)" width="672" height="728">
+                <img translate="no" src="/assets/img/products/marginguides-analyze-960.webp" srcset="/assets/img/products/marginguides-analyze-640.webp 640w, /assets/img/products/marginguides-analyze-960.webp 960w" sizes="(max-width: 900px) calc(100vw - 48px), 520px" width="960" height="686" loading="lazy" alt="MarginGuides Analyze result for an example deal: profitable, but below target. Target margin 45%, current real margin 38%, 7 percentage points below target.">
+              </picture>
               <figcaption>A real <span translate="no" class="notranslate"> MarginGuides </span> Analyze result for an example deal, as published on <span translate="no" class="notranslate"> marginguides.com. </span> Example only, not a typical outcome.</figcaption>
             </figure>
           </article>

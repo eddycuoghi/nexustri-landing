@@ -21,9 +21,11 @@
   --line-strong: rgba(255, 255, 255, 0.16);
   --text: #f2f2f2;
   --text-2: rgba(242, 242, 242, 0.76);
-  --text-3: rgba(242, 242, 242, 0.64);
+  --text-3: rgba(242, 242, 242, 0.68);
   --gold: #c9a33a;
   --gold-hover: #d8b65a;
+  --gold-text: #e2c36d; /* small gold text: keeps AA contrast where the ambient light is brightest */
+  --gold-text-hover: #f0d896;
   --gold-line: rgba(201, 163, 58, 0.34);
   --gold-soft: rgba(201, 163, 58, 0.1);
   --live: #7ad69b;
@@ -491,14 +493,14 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Text link ---------- */
 .text-link {
-  color: var(--gold);
+  color: var(--gold-text);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: var(--gold-line);
   text-underline-offset: 4px;
 }
 .text-link { transition: color 0.2s ease, text-decoration-color 0.2s ease; }
-.text-link:hover { color: var(--gold-hover); text-decoration-color: currentColor; }
+.text-link:hover { color: var(--gold-text-hover); text-decoration-color: currentColor; }
 
 /* ---------- What we build ---------- */
 .build-grid {
@@ -616,11 +618,11 @@ button { font: inherit; color: inherit; }
   align-items: center;
   padding: 10px 16px;
   border-radius: 12px;
-  background: #fff; /* the official MarginGuides wordmark is designed for light backgrounds */
+  background: #fff; /* the official product wordmarks are designed for light backgrounds */
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
 .wordmark-plate img { width: 180px; height: auto; }
-.product-feature--marginguides .product-category { margin-top: 16px; }
+.product-feature .product-category { margin-top: 16px; }
 
 .availability {
   margin-top: 20px;
@@ -650,19 +652,13 @@ button { font: inherit; color: inherit; }
   border-radius: 14px;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 10px 24px rgba(0, 0, 0, 0.45);
 }
-.product-title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-}
 .product-feature h3 { font-size: 1.625rem; letter-spacing: -0.025em; }
 
 .product-category {
   margin-top: 2px;
   font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .product-tagline {
@@ -719,7 +715,7 @@ button { font: inherit; color: inherit; }
   font-size: 1.0625rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .principles { padding: 0; list-style: none; border-top: 1px solid var(--line); }
@@ -889,7 +885,7 @@ button { font: inherit; color: inherit; }
 }
 .facts dt { font-size: 0.9375rem; color: var(--text-3); }
 .facts dd { font-weight: 500; overflow-wrap: anywhere; }
-.facts a { color: var(--gold); text-underline-offset: 3px; }
+.facts a { color: var(--gold-text); text-underline-offset: 3px; }
 
 /* Official addresses (legal and postal purposes only) */
 .addresses {
@@ -909,7 +905,7 @@ button { font: inherit; color: inherit; }
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-text);
 }
 .address-card address {
   margin-top: 14px;
@@ -922,7 +918,7 @@ button { font: inherit; color: inherit; }
 .address-purpose { margin-top: 12px; font-size: 0.9375rem; color: var(--text-2); }
 .address-purpose strong { color: var(--text); font-weight: 600; }
 .address-note { max-width: 90ch; margin-top: 24px; font-size: 0.9375rem; color: var(--text-3); }
-.address-note a { color: var(--gold); text-underline-offset: 3px; }
+.address-note a { color: var(--gold-text); text-underline-offset: 3px; }
 
 /* ---------- Blog cards ---------- */
 .section-head--row {
@@ -953,7 +949,7 @@ button { font: inherit; color: inherit; }
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-text);
 }
 .post-body h3 { margin-top: 10px; font-size: 1.1875rem; line-height: 1.3; letter-spacing: -0.015em; }
 .post-body h3 a { text-decoration: none; }
@@ -992,14 +988,14 @@ button { font: inherit; color: inherit; }
 .filter-btn:hover { border-color: var(--gold-line); color: var(--text); }
 .filter-btn[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); color: var(--text); }
 .filter-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.filter-count { min-width: 1.6em; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); font-size: 0.8125rem; text-align: center; color: var(--text-2); }
+.filter-count { min-width: 1.6em; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); font-size: 0.8125rem; text-align: center; color: var(--text); }
 .filter-count:empty { display: none; }
 .filter-btn[aria-pressed="true"] .filter-count { background: var(--gold); color: #111114; }
 .filter-desc { max-width: 72ch; margin: 18px 0 28px; font-size: 0.9375rem; color: var(--text-2); }
 .filter-desc strong { color: var(--text); font-weight: 600; }
 
 /* "Read article" cue: the whole card is the link (h3 a::after); this is visual only. */
-.read-more { margin-top: 14px; font-size: 0.9375rem; font-weight: 600; color: var(--gold); pointer-events: none; } /* clicks fall through to the card link */
+.read-more { margin-top: 14px; font-size: 0.9375rem; font-weight: 600; color: var(--gold-text); pointer-events: none; } /* clicks fall through to the card link */
 .read-more-arrow { display: inline-block; transition: transform 0.2s ease; }
 .post-card:hover .read-more-arrow, .post-row:hover .read-more-arrow,
 .post-card:focus-within .read-more-arrow, .post-row:focus-within .read-more-arrow { transform: translateX(4px); }
@@ -1035,7 +1031,7 @@ button { font: inherit; color: inherit; }
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
 }
 .form-title { font-size: 1.5rem; letter-spacing: -0.02em; }
-.form-intro { margin-top: 6px; font-size: 0.9375rem; color: var(--text-3); }
+.form-intro { margin-top: 6px; font-size: 0.9375rem; color: var(--text-2); }
 .contact-form { display: grid; gap: 22px; margin-top: 28px; }
 .field { display: grid; gap: 8px; }
 .field label { font-weight: 600; color: var(--text); }
@@ -1081,11 +1077,11 @@ button { font: inherit; color: inherit; }
   font-size: 0.9375rem;
 }
 .form-status[hidden] { display: none; }
-.form-status a { color: var(--gold); text-underline-offset: 3px; }
+.form-status a { color: var(--gold-text); text-underline-offset: 3px; }
 .form-status ul { margin-top: 6px; padding-left: 1.25rem; }
 .form-status:focus { outline: 2px solid var(--gold); outline-offset: 3px; }
 .form-privacy { font-size: 0.875rem; color: var(--text-3); }
-.form-privacy a { color: var(--gold); text-underline-offset: 3px; }
+.form-privacy a { color: var(--gold-text); text-underline-offset: 3px; }
 .form-actions .btn { min-width: 200px; }
 .form-actions .btn[disabled] { opacity: 0.7; cursor: progress; }
 
@@ -1093,7 +1089,7 @@ button { font: inherit; color: inherit; }
 .aside-block { padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 .aside-block h2 { font-size: 1.0625rem; letter-spacing: -0.01em; }
 .aside-block p { margin-top: 8px; font-size: 0.9375rem; color: var(--text-2); }
-.aside-block p a:not(.text-link) { color: var(--gold); text-underline-offset: 3px; }
+.aside-block p a:not(.text-link) { color: var(--gold-text); text-underline-offset: 3px; }
 .email-list { display: grid; gap: 12px; margin: 12px 0 0; }
 .email-list dt { font-size: 0.8125rem; color: var(--text-3); }
 .email-list dd { margin: 2px 0 0; font-size: 0.9375rem; overflow-wrap: anywhere; }
@@ -1122,8 +1118,8 @@ button { font: inherit; color: inherit; }
 .prose li::marker { color: var(--gold); }
 .prose ol li::marker { font-weight: 600; }
 .prose strong { color: var(--text); font-weight: 600; }
-.prose a { color: var(--gold); text-decoration-color: var(--gold-line); text-underline-offset: 3px; }
-.prose a:hover { color: var(--gold-hover); text-decoration-color: currentColor; }
+.prose a { color: var(--gold-text); text-decoration-color: var(--gold-line); text-underline-offset: 3px; }
+.prose a:hover { color: var(--gold-text-hover); text-decoration-color: currentColor; }
 .prose code { padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); font-size: 0.9em; color: var(--text); }
 .prose .prose-lead { font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); color: var(--text); }
 .prose .prose-note { margin-top: 2.2em; padding-top: 18px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--text-3); }
@@ -1142,7 +1138,7 @@ button { font: inherit; color: inherit; }
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-text);
 }
 .prose .takeaways ul { margin-top: 12px; }
 .prose .takeaways li { font-size: 1rem; }
@@ -1156,7 +1152,7 @@ button { font: inherit; color: inherit; }
   color: var(--text);
 }
 .prose .formula-list { padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); list-style: none; }
-.formula-name { font-weight: 600; color: var(--gold); }
+.formula-name { font-weight: 600; color: var(--gold-text); }
 
 .article-cta {
   display: flex;
@@ -1264,7 +1260,7 @@ button { font: inherit; color: inherit; }
 .legal li + li { margin-top: 8px; }
 .legal li::marker { color: var(--gold); }
 .legal strong { color: var(--text); font-weight: 600; }
-.legal-inner a:not(.btn) { color: var(--gold); text-underline-offset: 3px; }
+.legal-inner a:not(.btn) { color: var(--gold-text); text-underline-offset: 3px; }
 .legal .btn { margin-top: 16px; }
 
 .callout {
@@ -1521,6 +1517,40 @@ button { font: inherit; color: inherit; }
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ---------- Ambient background ----------
+   Fixed gold light behind every page and light running along the emblem triangles in the homepage hero.
+   CSS only: transform and stroke offset, never with reduced motion. */
+.fx{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.fx i{position:absolute;border-radius:50%;will-change:transform}
+.fx i:nth-child(1){width:1100px;height:1100px;right:-320px;top:-380px;background:radial-gradient(closest-side,rgba(214,170,62,.25),rgba(201,163,58,.08) 48%,transparent)}
+.fx i:nth-child(2){width:980px;height:980px;left:-420px;bottom:-420px;background:radial-gradient(closest-side,rgba(190,128,40,.24),rgba(190,128,40,.07) 50%,transparent)}
+.fx i:nth-child(3){width:760px;height:760px;left:34%;top:30%;background:radial-gradient(closest-side,rgba(120,136,168,.13),transparent)}
+.fx::after{content:"";position:absolute;inset:0;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (max-width:600px){.fx i{scale:.62}}
+@media (prefers-reduced-motion:no-preference){
+.fx i:nth-child(1){animation:nx-glow-a 24s ease-in-out infinite alternate}
+.fx i:nth-child(2){animation:nx-glow-b 30s ease-in-out infinite alternate}
+.fx i:nth-child(3){animation:nx-glow-c 27s ease-in-out infinite alternate}
+}
+@keyframes nx-glow-a{to{transform:translate3d(-300px,190px,0) scale(1.12)}}
+@keyframes nx-glow-b{to{transform:translate3d(320px,-220px,0) scale(1.15)}}
+@keyframes nx-glow-c{to{transform:translate3d(-260px,-160px,0)}}
+
+.hero{overflow:clip}
+.hero .lead { color: rgba(242, 242, 242, 0.8); } /* the triangle lines pass behind this text */
+.tri{position:absolute;z-index:-1;left:62%;top:50%;width:min(1500px,190vw);max-width:none;transform:translate(-50%,-54%);pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent);mask-image:radial-gradient(closest-side,#000 35%,transparent)}
+.tri path{fill:none;stroke:#d8b65a;stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:.2}
+.tri path.lume{stroke:#ffe6a3;stroke-width:1.5;stroke-linecap:round;opacity:.5;stroke-dasharray:9 91;stroke-dashoffset:100}
+@media (max-width:900px){.tri{left:50%}}
+@media (max-width:900px){.tri path.lume{display:none}} /* repainting it every frame is costly on phones */
+@media (prefers-reduced-motion:no-preference){
+.tri path.lume{animation:nx-lume 14s linear infinite}
+.tri path.lume.b{animation-duration:19s;animation-delay:-8s}
+}
+@media (prefers-reduced-motion:reduce){.tri path.lume{display:none}}
+@keyframes nx-lume{to{stroke-dashoffset:0}}
+@media print{.fx,.tri{display:none}}
 
 /* ---------- Print ---------- */
 @media print {
