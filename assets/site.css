@@ -379,7 +379,7 @@ button { font: inherit; color: inherit; }
   margin-top: 36px;
 }
 
-/* Current products panel: one panel, two separate product sections with authentic published previews. */
+/* Current products panel: one panel, one linked row per product. */
 .hero-stage {
   position: relative;
   padding: clamp(18px, 2.4vw, 28px);
@@ -412,48 +412,40 @@ button { font: inherit; color: inherit; }
   color: var(--text-3);
 }
 .stage-head img { width: 36px; height: 36px; }
-.stage-products { display: grid; gap: 12px; margin-top: 18px; container-type: inline-size; }
+.stage-products { display: grid; grid-auto-rows: 1fr; gap: 14px; margin-top: 22px; container-type: inline-size; }
 .stage-product {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 18px;
-  padding: 14px 14px 14px 18px;
+  align-content: center;
+  gap: 20px;
+  padding: 28px 22px;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.022);
-  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.3s ease, transform 0.3s var(--ease-out);
-}
-.stage-label {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.25;
   color: var(--text);
   text-decoration: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.3s ease, transform 0.3s var(--ease-out);
 }
-.stage-label::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 18px; } /* the whole section is clickable, above the (transformed) preview */
-.stage-label:focus-visible { outline: none; }
-.stage-product:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
-.stage-icon { width: 32px; height: 32px; border-radius: 8px; }
-.stage-name { transition: color 0.2s ease; }
-.stage-arrow { width: 16px; height: 16px; color: var(--gold); transition: transform 0.25s var(--ease-out); }
-.stage-frame {
-  overflow: hidden;
-  aspect-ratio: 780 / 470;
-  border-radius: 12px;
-  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.8);
+.stage-icon { width: 72px; height: 72px; border-radius: 16px; }
+.stage-text { display: grid; gap: 8px; }
+.stage-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.stage-name { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; transition: color 0.2s ease; }
+.stage-desc { font-size: 0.9375rem; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.stage-arrow { width: 20px; height: 20px; color: var(--gold); transition: transform 0.25s var(--ease-out); }
+.stage-product:hover, .stage-product:focus-visible { border-color: var(--gold-line); background: rgba(255, 255, 255, 0.04); }
+.stage-product:hover .stage-name, .stage-product:focus-visible .stage-name { color: var(--gold-hover); }
+@container (max-width: 380px) { /* narrow panel: the description takes the full width under the logo */
+  .stage-product { gap: 16px 14px; padding: 20px 18px; }
+  .stage-icon { width: 64px; height: 64px; border-radius: 14px; }
+  .stage-text { display: contents; }
+  .stage-desc { grid-area: 2 / 1 / auto / -1; }
 }
-.stage-shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.5s var(--ease-out); }
-.stage-product:hover, .stage-product:focus-within { border-color: var(--gold-line); background: rgba(255, 255, 255, 0.04); }
-.stage-product:hover .stage-name, .stage-product:focus-within .stage-name { color: var(--gold-hover); }
-.hero-stage figcaption { margin-top: 16px; font-size: 0.8125rem; color: var(--text-3); }
-@container (max-width: 440px) {
-  .stage-product { grid-template-columns: minmax(0, 6.75rem) minmax(0, 1fr); gap: 14px; padding: 12px 12px 12px 14px; }
+@container (max-width: 290px) { /* smallest phones: the product name stays clear of the arrow */
+  .stage-product { gap: 14px 10px; padding-inline: 14px; }
+  .stage-icon { width: 52px; height: 52px; border-radius: 12px; }
+  .stage-name { font-size: 1.0625rem; }
+  .stage-arrow { width: 16px; height: 16px; }
 }
 
 /* ---------- Sections ---------- */
@@ -1406,11 +1398,6 @@ button { font: inherit; color: inherit; }
   .site-header .brand img { width: 44px; height: 44px; }
   .site-header .brand-name { font-size: 1.375rem; }
   .actions .btn, .cta-actions .btn { flex: 1 1 100%; }
-  .stage-product { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
-  .stage-label { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 10px; padding: 2px 4px 0; }
-  .stage-icon { width: 28px; height: 28px; }
-  .stage-arrow { margin-left: auto; }
-  .stage-frame { border-radius: 10px; }
   .situations, .philosophy-grid { grid-template-columns: minmax(0, 1fr); }
   .situations { row-gap: 36px; }
   .principle { grid-template-columns: 2.75rem minmax(0, 1fr); gap: 14px; padding: 24px 0; }
@@ -1437,7 +1424,6 @@ button { font: inherit; color: inherit; }
    Content is never hidden without JavaScript or with reduced motion. Only opacity and transform are
    animated, so nothing shifts the layout. fill-mode "backwards" hands control back to hover styles. */
 @keyframes nx-rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
-@keyframes nx-fade { from { opacity: 0; } }
 /* Headline and main text are the largest content on first view: they stay readable from the first frame
    (partial fade), so the entrance does not delay Largest Contentful Paint. */
 @keyframes nx-emerge { from { opacity: 0.4; transform: translate3d(0, 14px, 0); } }
@@ -1453,7 +1439,6 @@ button { font: inherit; color: inherit; }
   .hero-stage { animation: nx-panel 0.65s var(--ease-out) 0.3s backwards; }
   .stage-product { animation: nx-rise 0.5s var(--ease-out) 0.44s backwards; }
   .stage-product--mg { animation-delay: 0.52s; }
-  .hero-stage figcaption { animation: nx-fade 0.5s ease 0.62s backwards; }
 
   .reveal { opacity: 0; transform: translate3d(0, 18px, 0); }
   .reveal.is-revealed {
@@ -1471,7 +1456,6 @@ button { font: inherit; color: inherit; }
   .btn:hover svg { transform: translate(1px, -1px); }
   .stage-product:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9); }
   .stage-product:hover .stage-arrow { transform: translateX(3px); }
-  .stage-product:hover .stage-shot { transform: scale(1.015); }
   .post-card:hover { transform: translateY(-4px); box-shadow: 0 22px 48px -30px rgba(0, 0, 0, 0.95); }
   .post-card:hover .post-cover { transform: scale(1.025); }
 }
